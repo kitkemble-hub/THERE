@@ -273,7 +273,7 @@ function renderEdit() {
       location: draft.location,
       notes: draft.notes,
       photo: draft.photo,
-      savedAt: draft.savedAt || Date.now()
+      savedAt: Date.now()
     };
     if (draft.id != null) record.id = draft.id;
     await saveEntry(record);
