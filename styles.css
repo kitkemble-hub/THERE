@@ -42,6 +42,7 @@ label {
   display: block;
   margin: 12px 0 6px;
   font-weight: 600;
+  color: #aec0d5;
 }
 
 input[type="text"],
@@ -66,7 +67,7 @@ button {
   appearance: none;
   border: 0;
   border-radius: 8px;
-  background: var(--gold);
+  background: linear-gradient(115deg,#f8e4b4,#cfa658);
   color: var(--gold-text);
   font: inherit;
   font-weight: 600;

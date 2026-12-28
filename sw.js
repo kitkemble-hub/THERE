@@ -1,4 +1,4 @@
-const CACHE = "there-v3";
+const CACHE = "there-v2";
 const ASSETS = [
   "./",
   "./index.html",
