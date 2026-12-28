@@ -6,6 +6,12 @@
   --gold-text: #111e32;
   --surface: #10223a;
   --border: #41536c;
+  --line: #283951;
+  --panel: #0d1c31;
+  --label: #aec0d5;
+  --muted: #bccee2;
+  --time: #8adbc4;
+  --textarea: #071728;
 }
 
 * {
@@ -18,7 +24,7 @@ html, body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 15px Arial, sans-serif;
 }
 
 body {
@@ -26,86 +32,131 @@ body {
 }
 
 #app {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 16px 16px 32px;
+  max-width: 1090px;
+  margin: auto;
+  padding: 0 5% 50px;
 }
 
 h1 {
-  margin: 8px 0 16px;
-  font-size: 2rem;
-  letter-spacing: 0.08em;
+  font: clamp(24px, 5vw, 40px) Georgia, serif;
+  letter-spacing: 0.12em;
+  margin: 30px 0;
   color: var(--text);
 }
 
 label {
   display: block;
-  margin: 12px 0 6px;
-  font-weight: 600;
-  color: #aec0d5;
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--label);
 }
 
 input[type="text"],
 input[type="search"],
-textarea,
 select {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
   font: inherit;
+  width: 100%;
+  min-width: 0;
+  margin: 6px 0 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  border-radius: 7px;
+  padding: 12px;
+  min-height: 46px;
 }
 
 textarea {
+  display: block;
+  width: 100%;
   min-height: 96px;
+  margin: 6px 0 16px;
+  padding: 12px;
+  background: var(--textarea);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: 16px/1.5 Arial, sans-serif;
   resize: vertical;
 }
 
 button {
   appearance: none;
-  border: 0;
-  border-radius: 8px;
-  background: linear-gradient(115deg,#f8e4b4,#cfa658);
-  color: var(--gold-text);
   font: inherit;
-  font-weight: 600;
-  padding: 12px 16px;
-  min-height: 48px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  border-radius: 7px;
+  padding: 12px;
+  min-height: 46px;
+  cursor: pointer;
 }
 
-button:active {
-  opacity: 0.85;
+button:hover {
+  border-color: var(--gold);
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+.gold {
+  background: linear-gradient(115deg, #f8e4b4, #cfa658);
+  color: var(--gold-text);
+  border: 0;
+  font-weight: bold;
+}
+
+.gold:hover {
+  border-color: transparent;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  color: inherit;
 }
 
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  flex-wrap: wrap;
-}
-
-.row > button {
-  flex: 1;
+  margin: 6px 0 16px;
 }
 
 .toolbar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
 }
 
 .list {
   list-style: none;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 0;
 }
 
 .list li button {
   width: 100%;
   text-align: left;
-  margin-bottom: 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 0;
+  min-height: 0;
+  font-weight: normal;
+}
+
+.list li:last-child button {
+  border-bottom: 0;
+}
+
+.list li button:hover {
+  border-color: var(--line);
+  color: var(--gold);
 }
 
 .photo {
@@ -113,24 +164,69 @@ button:active {
   width: 100%;
   max-height: 320px;
   object-fit: contain;
-  margin: 8px 0;
+  margin: 8px 0 16px;
   background: var(--bg);
 }
 
 .field-value {
-  margin: 0 0 8px;
+  margin: 6px 0 16px;
+  color: var(--muted);
+  line-height: 1.5;
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .saved-at {
-  margin: 16px 0;
+  margin: 16px 0 0;
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--time);
   font-variant-numeric: tabular-nums;
 }
 
 .actions {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.actions > button {
+  flex: 1;
+}
+
+#add {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 680px) {
+  section {
+    padding: 18px;
+  }
+
+  h1 {
+    letter-spacing: 0.06em;
+  }
+
+  button {
+    font-size: 14px;
+  }
+
+  .saved-at {
+    letter-spacing: 0;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions > button {
+    flex: none;
+  }
 }

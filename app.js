@@ -127,24 +127,26 @@ function renderList() {
   const items = sortedEntries();
   app.innerHTML = `
     <h1>THERE</h1>
-    <div class="toolbar">
-      <label for="search">Search</label>
-      <input id="search" type="search" value="${escapeHtml(query)}">
-      <label for="sort">Sort</label>
-      <select id="sort">
-        <option value="name-az"${sort === "name-az" ? " selected" : ""}>Name A-Z</option>
-        <option value="name-za"${sort === "name-za" ? " selected" : ""}>Name Z-A</option>
-        <option value="date-newest"${sort === "date-newest" ? " selected" : ""}>Date newest first</option>
-        <option value="date-oldest"${sort === "date-oldest" ? " selected" : ""}>Date oldest first</option>
-      </select>
-    </div>
-    <ul class="list">
-      ${items.map((entry) => `
-        <li><button type="button" data-open="${entry.id}">${escapeHtml(entry.name)}</button></li>
-      `).join("")}
-    </ul>
+    <section>
+      <div class="toolbar">
+        <label for="search">Search</label>
+        <input id="search" type="search" value="${escapeHtml(query)}">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="name-az"${sort === "name-az" ? " selected" : ""}>Name A-Z</option>
+          <option value="name-za"${sort === "name-za" ? " selected" : ""}>Name Z-A</option>
+          <option value="date-newest"${sort === "date-newest" ? " selected" : ""}>Date newest first</option>
+          <option value="date-oldest"${sort === "date-oldest" ? " selected" : ""}>Date oldest first</option>
+        </select>
+      </div>
+      <ul class="list">
+        ${items.map((entry) => `
+          <li><button type="button" data-open="${entry.id}">${escapeHtml(entry.name)}</button></li>
+        `).join("")}
+      </ul>
+    </section>
     <div class="actions">
-      <button type="button" id="add">Add</button>
+      <button type="button" class="gold" id="add">Add</button>
     </div>
   `;
   document.getElementById("search").addEventListener("input", (event) => {
@@ -185,15 +187,17 @@ function renderDetail() {
   const src = photoSrc(entry.photo);
   app.innerHTML = `
     <h1>THERE</h1>
-    <label>Item name</label>
-    <p class="field-value">${escapeHtml(entry.name)}</p>
-    <label>Location description</label>
-    <p class="field-value">${escapeHtml(entry.location)}</p>
-    <label>Photo</label>
-    ${src ? `<img class="photo" alt="" src="${src}">` : `<p class="field-value"></p>`}
-    <label>Notes</label>
-    <p class="field-value">${escapeHtml(entry.notes)}</p>
-    <p class="saved-at">${formatSavedAt(entry.savedAt)}</p>
+    <section>
+      <label>Item name</label>
+      <p class="field-value">${escapeHtml(entry.name)}</p>
+      <label>Location description</label>
+      <p class="field-value">${escapeHtml(entry.location)}</p>
+      <label>Photo</label>
+      ${src ? `<img class="photo" alt="" src="${src}">` : `<p class="field-value"></p>`}
+      <label>Notes</label>
+      <p class="field-value">${escapeHtml(entry.notes)}</p>
+      <p class="saved-at">${formatSavedAt(entry.savedAt)}</p>
+    </section>
     <div class="actions">
       <button type="button" id="edit">Edit</button>
       <button type="button" id="delete">Delete</button>
@@ -227,21 +231,23 @@ function renderEdit() {
   const src = photoSrc(draft.photo);
   app.innerHTML = `
     <h1>THERE</h1>
-    <label for="name">Item name</label>
-    <input id="name" type="text" value="${escapeHtml(draft.name)}">
-    <label for="location">Location description</label>
-    <input id="location" type="text" value="${escapeHtml(draft.location)}">
-    <label>Photo</label>
-    <div class="row">
-      <button type="button" id="camera">Camera</button>
-      <button type="button" id="gallery">Gallery</button>
-    </div>
-    ${src ? `<img class="photo" alt="" src="${src}">` : ""}
-    <label for="notes">Notes</label>
-    <textarea id="notes">${escapeHtml(draft.notes)}</textarea>
-    ${draft.savedAt ? `<p class="saved-at">${formatSavedAt(draft.savedAt)}</p>` : ""}
+    <section>
+      <label for="name">Item name</label>
+      <input id="name" type="text" value="${escapeHtml(draft.name)}">
+      <label for="location">Location description</label>
+      <input id="location" type="text" value="${escapeHtml(draft.location)}">
+      <label>Photo</label>
+      <div class="row">
+        <button type="button" id="camera">Camera</button>
+        <button type="button" id="gallery">Gallery</button>
+      </div>
+      ${src ? `<img class="photo" alt="" src="${src}">` : ""}
+      <label for="notes">Notes</label>
+      <textarea id="notes">${escapeHtml(draft.notes)}</textarea>
+      ${draft.savedAt ? `<p class="saved-at">${formatSavedAt(draft.savedAt)}</p>` : ""}
+    </section>
     <div class="actions">
-      <button type="button" id="save">Save</button>
+      <button type="button" class="gold" id="save">Save</button>
       <button type="button" id="back">Back</button>
     </div>
   `;
