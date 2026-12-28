@@ -1,8 +1,11 @@
 :root {
-  color-scheme: only light;
-  --sky: #87CEEB;
-  --navy: #001F3F;
-  --white: #FFFFFF;
+  color-scheme: dark;
+  --bg: #061120;
+  --text: #f8f5ee;
+  --gold: #e9ca87;
+  --gold-text: #111e32;
+  --surface: #10223a;
+  --border: #41536c;
 }
 
 * {
@@ -13,8 +16,8 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--sky);
-  color: var(--navy);
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -32,13 +35,14 @@ h1 {
   margin: 8px 0 16px;
   font-size: 2rem;
   letter-spacing: 0.08em;
-  color: var(--navy);
+  color: var(--text);
 }
 
 label {
   display: block;
   margin: 12px 0 6px;
   font-weight: 600;
+  color: #aec0d5;
 }
 
 input[type="text"],
@@ -47,10 +51,10 @@ textarea,
 select {
   width: 100%;
   padding: 12px;
-  border: 2px solid var(--navy);
+  border: 2px solid var(--border);
   border-radius: 8px;
-  background: var(--sky);
-  color: var(--navy);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 
@@ -63,8 +67,8 @@ button {
   appearance: none;
   border: 0;
   border-radius: 8px;
-  background: var(--navy);
-  color: var(--white);
+  background: linear-gradient(115deg,#f8e4b4,#cfa658);
+  color: var(--gold-text);
   font: inherit;
   font-weight: 600;
   padding: 12px 16px;
@@ -110,7 +114,7 @@ button:active {
   max-height: 320px;
   object-fit: contain;
   margin: 8px 0;
-  background: var(--sky);
+  background: var(--bg);
 }
 
 .field-value {
